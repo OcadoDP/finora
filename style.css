@@ -8,3 +8,53 @@ html,body{max-width:100%;min-width:0;margin:0}body{overflow-x:hidden}main,nav,.l
 @media(max-width:340px){.grid{grid-template-columns:minmax(0,1fr)}.hero{grid-column:auto}.row>strong.money{font-size:13px}}
 
 .remember{display:flex;align-items:center;gap:9px;margin-top:14px}.remember input{width:auto;flex:0 0 auto}.sync-label{color:#d6eadf;font-size:12px;white-space:nowrap}@media(max-width:550px){.sync-label{display:none}}
+
+
+/* Finora 2.1.1 — responsive navigation, safe-area and installed app polish. */
+:root{--header-height:64px}
+nav{top:var(--header-height)}
+nav:empty{display:none}
+.desktop-nav{display:flex;flex-direction:column;gap:4px;min-width:0;width:100%}
+.mobile-nav{display:none}
+header{padding-top:max(12px,env(safe-area-inset-top));padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+header .brand{flex:none;white-space:nowrap}
+header .headerActions{min-width:0;align-items:center}
+header .headerActions .btn{white-space:nowrap}
+main{padding-bottom:max(60px,calc(env(safe-area-inset-bottom) + 44px))}
+@supports(overflow:clip){html,body{overflow-x:clip}}
+@media(max-width:1050px){
+  nav{top:var(--header-height);position:sticky;display:block;overflow:visible;width:100%;max-width:100%;padding:8px max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left));background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 2px 6px #15332c08}
+  .desktop-nav{display:none}
+  .mobile-nav{display:flex;gap:10px;align-items:center;min-width:0;width:100%}
+  .mobile-nav label{margin:0;flex:none;color:var(--muted);font-weight:650;font-size:12px}
+  .mobile-nav select{min-width:0;flex:1 1 0;width:100%;max-width:100%;min-height:44px;padding:8px 12px;font-size:16px;font-weight:650;border-color:#d3e4d7;background:#e6f0e8;color:var(--accent)}
+  main{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+}
+@media(max-width:600px){
+  header{padding:10px max(12px,env(safe-area-inset-right)) 10px max(12px,env(safe-area-inset-left));padding-top:max(10px,env(safe-area-inset-top));gap:8px;flex-wrap:wrap}
+  header .brand{font-size:21px;gap:7px}
+  header .logo{height:32px;width:32px}
+  header .headerActions{flex:0 1 auto;gap:5px;justify-content:flex-end}
+  header .headerActions .btn{min-height:40px;padding:7px 10px;font-size:12px}
+  .mobile-nav select{min-height:42px}
+  main{padding:16px max(12px,env(safe-area-inset-right)) max(55px,calc(34px + env(safe-area-inset-bottom))) max(12px,env(safe-area-inset-left))}
+  .row>span:first-child{overflow-wrap:break-word}
+  .row>strong.money{font-size:clamp(12px,3.6vw,15px)}
+  .num{font-size:clamp(18px,4.9vw,25px)}
+  .hero .num{font-size:clamp(28px,9vw,42px)}
+  .topline .tabActions{min-width:0;max-width:100%}
+}
+@media(max-width:360px){
+  header .brand{font-size:19px;gap:5px}
+  header .logo{height:28px;width:28px}
+  header .headerActions .btn{padding:7px 8px;font-size:11px}
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .hero{grid-column:auto}
+}
+@media (display-mode:standalone),(display-mode:fullscreen),(display-mode:minimal-ui){#install{display:none!important}}
+
+/* Dashboard card action footers — consistent breathing room and alignment. */
+.dashboard-action-card{display:flex;flex-direction:column;min-width:0}
+.dashboard-card-footer{display:flex;justify-content:flex-end;align-items:center;margin-top:auto;padding-top:14px;min-width:0}
+.dashboard-card-footer>.btn{min-height:44px;padding:10px 16px;max-width:100%;white-space:normal;text-align:center}
+@media(max-width:600px){.dashboard-card-footer{padding-top:12px}.dashboard-card-footer>.btn{width:100%;font-size:14px}}
